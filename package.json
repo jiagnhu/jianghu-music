@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "description": "江湖音乐：免费、无广告的高音质音乐播放器",
+  "license": "MIT",
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "node server.mjs --open",
     "dev": "node --watch server.mjs",
     "test": "node --test",
-    "app": "./desktop/build.sh"
+    "app": "./desktop/build.sh",
+    "release": "./desktop/release.sh"
   }
 }

@@ -10,8 +10,13 @@ APP="$WORK/app.app"
 VERSION=$(node -p 'require("./package.json").version')
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/app/desktop"
 
-swiftc -O -swift-version 5 desktop/App.swift -o "$APP/Contents/MacOS/JianghuMusic"
-cp "$(node -p process.execPath)" "$APP/Contents/MacOS/node"
+swiftc -O -swift-version 5 -target "$(uname -m)-apple-macos14.0" desktop/App.swift -o "$APP/Contents/MacOS/JianghuMusic"
+NODE=$(node -p process.execPath)
+cp "$NODE" "$APP/Contents/MacOS/node"
+mkdir "$APP/Contents/Resources/licenses"
+cp LICENSE "$APP/Contents/Resources/licenses/JianghuMusic.txt"
+# 随软件分发 Node 必须附上它的许可证，找不到就停下
+cp "${NODE:h:h}/LICENSE" "$APP/Contents/Resources/licenses/Node.txt"
 cp -R server.mjs package.json lib public "$APP/Contents/Resources/app/"
 cp desktop/main.mjs "$APP/Contents/Resources/app/desktop/"
 
@@ -49,7 +54,7 @@ PLIST
 
 xattr -cr "$APP"
 # 证书指纹写在 desktop/.signing 里；没有这个文件就用本机临时签名
-SIGN_ID=$(cat desktop/.signing 2>/dev/null || echo -)
+SIGN_ID=${SIGN_ID:-$(cat desktop/.signing 2>/dev/null || echo -)}
 codesign --force --timestamp=none --sign "$SIGN_ID" "$APP/Contents/MacOS/node"
 codesign --force --timestamp=none --sign "$SIGN_ID" "$APP"
 codesign --verify --deep --strict "$APP"

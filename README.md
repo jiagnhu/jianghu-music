@@ -4,14 +4,16 @@
 
 ## 桌面版（macOS）
 
-运行 `npm run app` 打包（需要 Xcode 命令行工具和 Node.js 20 以上），再把 `dist/江湖音乐.app` 拖进「应用程序」。更新时先退出旧版再替换。打包好的软件不需要终端、浏览器，也不用另装 Node.js。
+到 [Releases](https://github.com/jiagnhu/jianghu-music/releases/latest) 下载 `.dmg`，打开后把「江湖音乐」拖进「应用程序」。需要 macOS 14 以上、Apple 芯片（M 系列）的 Mac，不用另装任何东西。
+
+软件没有经过苹果公证，第一次打开会被系统拦下。先双击一次，再到「系统设置 → 隐私与安全性」，在页面下方点「仍要打开」。只需要做一次。
 
 - 关闭窗口后音乐继续放，点程序坞图标重新打开窗口，⌘Q 才是退出。
 - ⌘P 播放或暂停，⌥⌘← / ⌥⌘→ 切歌，⌘F 搜索，⌘[ 返回。
 - 自己的歌放进 `~/Music/江湖音乐`，或在「本地音乐」里点「选择文件夹」。
 - 数据在 `~/Library/Application Support/JianghuMusic`。首次打包时从网页版复制一份，之后两边各存各的。
 
-打出来的软件只适合本机这种芯片。默认用本机临时签名；想用自己的证书，把证书指纹写进 `desktop/.signing`（不会提交到仓库）。没有经过苹果公证，直接发给别人时对方的系统会拦。
+自己打包：`npm run app` 生成 `dist/江湖音乐.app`，`npm run release` 生成安装包。需要 Xcode 命令行工具和从 nodejs.org 或 fnm、nvm 安装的 Node.js 20 以上。想用自己的证书签名，把证书指纹写进 `desktop/.signing`（不会提交到仓库）。
 
 ## 网页版启动
 
@@ -77,3 +79,7 @@ npm test
 - `public/js/player.js`：播放队列、音质切换、失败换源
 - `public/js/router.js`：页面切换和返回。侧栏里的是顶层页面，其余页面都有返回按钮
 - `public/js/lyrics.js`：歌词解析和查找
+
+## 许可证
+
+代码采用 [MIT](LICENSE) 许可证。许可证只管代码，软件里播放的音乐归各自的作者，按各自的授权使用。桌面版附带的 Node.js 有它自己的许可证，放在软件包的 `Contents/Resources/licenses`。
