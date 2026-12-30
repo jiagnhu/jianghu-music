@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title>江湖音乐</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/app.webmanifest" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <aside class="side">
+      <a class="brand" href="#/"><img src="/icon.svg" alt="" width="32" height="32" /><span>江湖音乐</span></a>
+      <nav id="nav" aria-label="主导航"></nav>
+    </aside>
+
+    <div class="stage">
+      <div class="topbar">
+        <button id="back" class="back" type="button" hidden><span id="back-label"></span></button>
+        <form id="search" class="search" role="search">
+          <input id="q" type="search" placeholder="搜索歌名、歌手或曲风" aria-label="搜索" autocomplete="off" />
+        </form>
+      </div>
+      <main id="main" tabindex="-1"></main>
+    </div>
+
+    <dialog id="queue" class="queue" aria-label="播放列表">
+      <div class="queue-head">
+        <h2>播放列表</h2>
+        <button id="queue-close" class="icon-btn" type="button" aria-label="关闭"></button>
+      </div>
+      <ol id="queue-list"></ol>
+    </dialog>
+
+    <footer class="player" aria-label="播放控制">
+      <div class="np">
+        <button id="open-playing" class="np-open" type="button" aria-label="打开正在播放和歌词" title="正在播放和歌词">
+          <span id="np-cover"><span class="cover small"></span></span>
+          <span class="np-text">
+            <span id="np-title">还没有播放</span>
+            <span id="np-artist" class="meta">选一首歌开始听</span>
+          </span>
+        </button>
+        <div id="np-heart"></div>
+      </div>
+      <div class="transport">
+        <div class="buttons">
+          <button id="shuffle" class="icon-btn" type="button" aria-label="随机播放" title="随机播放"></button>
+          <button id="prev" class="icon-btn" type="button" aria-label="上一首"></button>
+          <button id="toggle" class="play-btn" type="button" aria-label="播放"></button>
+          <button id="next" class="icon-btn" type="button" aria-label="下一首"></button>
+          <button id="repeat" class="icon-btn" type="button"></button>
+        </div>
+        <div class="timeline">
+          <span id="t-now">--:--</span>
+          <input id="seek" class="slider" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度" disabled />
+          <span id="t-all">--:--</span>
+        </div>
+      </div>
+      <div class="extras">
+        <span id="np-badge" class="badge"></span>
+        <fieldset class="quality">
+          <legend class="sr">音质</legend>
+          <label><input type="radio" name="quality" value="lossless" /><span>无损</span></label>
+          <label><input type="radio" name="quality" value="standard" /><span>省流量</span></label>
+        </fieldset>
+        <span id="vol-icon" class="vol-icon"></span>
+        <input id="volume" class="slider volume" type="range" min="0" max="100" aria-label="音量" />
+        <button id="lyrics-btn" class="icon-btn" type="button" aria-label="歌词" title="歌词"></button>
+        <button id="queue-btn" class="icon-btn" type="button" aria-label="播放列表" title="播放列表"></button>
+      </div>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

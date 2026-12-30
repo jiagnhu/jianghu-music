@@ -1,0 +1,9 @@
+{
+  "name": "江湖音乐",
+  "short_name": "江湖音乐",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1f29",
+  "theme_color": "#0f1f29",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
